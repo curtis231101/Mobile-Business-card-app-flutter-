@@ -151,7 +151,7 @@ class MyApp extends StatelessWidget {
   }  
 }
 
-// ignore: camel_case_types
+// ignore: camel_case_typesfir
 class mainScreen extends StatelessWidget { 
   const mainScreen({super.key});
 
