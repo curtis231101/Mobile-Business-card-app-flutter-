@@ -121,54 +121,103 @@
 //     );
 //   }
 // }
- import  'package:flutter/material.dart';
+//  import  'package:flutter/material.dart';
 
-void main() {
-  runApp(const MyApp());
-}
+// void main() {
+//   runApp(const MyApp());
+// }
 
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+// class MyApp extends StatelessWidget {
+//   const MyApp({super.key});
 
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-     theme: ThemeData (
-      scaffoldBackgroundColor: const Color(0xFFE0F7FA),
-      textTheme: const TextTheme(
-        titleLarge: TextStyle(
-          fontSize: 22,
-          fontWeight: FontWeight.bold,
-          color: Colors.green,
-        )
-        ),
-      ),
-      home:const mainScreen(),
+//   @override
+//   Widget build(BuildContext context) {
+//     return MaterialApp(
+//      theme: ThemeData (
+//       scaffoldBackgroundColor: const Color(0xFFE0F7FA),
+//       textTheme: const TextTheme(
+//         titleLarge: TextStyle(
+//           fontSize: 22,
+//           fontWeight: FontWeight.bold,
+//           color: Colors.green,
+//         )
+//         ),
+//       ),
+//       home:const mainScreen(),
 
     
-    );
-  }  
+//     );
+//   }  
+// }
+
+// // ignore: camel_case_typesfir
+// class mainScreen extends StatelessWidget { 
+//   const mainScreen({super.key});
+
+//   @override
+//   Widget build(BuildContext context) {
+//     return Scaffold(
+//       appBar: AppBar(
+//         title:Center(
+//           child: Text (
+//             'This is AppBar Title',
+//             style: Theme.of(context).textTheme.titleLarge,
+//           ),
+//         )
+//       ), 
+//       body: Center(
+//         child: Text('Hello, flutter'),
+//       ),
+//     );
+//   }
+// }
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MaterialApp(
+    home: CounterScreen(),
+  ));
 }
 
-// ignore: camel_case_typesfir
-class mainScreen extends StatelessWidget { 
-  const mainScreen({super.key});
+// ignore: camel_case_types
+class CounterScreen extends StatefulWidget {
+  const CounterScreen({super.key});
+
+  @override
+  State<CounterScreen> createState() => CounterScreenState();
+}
+
+class CounterScreenState extends State<CounterScreen> {
+  int counter = 0;
+
+  void _incrementCounter() {
+    setState(() {
+      counter++;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title:Center(
-          child: Text (
-            'This is AppBar Title',
-            style: Theme.of(context).textTheme.titleLarge,
-          ),
-        )
-      ), 
+        title: const Text('Curtis Demo'),
+      ),
       body: Center(
-        child: Text('Hello, flutter'),
+        child: Text(
+          '$counter',
+          style: const TextStyle(
+            fontSize: 50,
+            fontWeight: FontWeight.bold,
+            color: Colors.blue,
+          ),
+        ),
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: _incrementCounter,
+        child: const Icon(Icons.add),
       ),
     );
   }
 }
+
