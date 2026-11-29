@@ -191,11 +191,11 @@ class CounterScreen extends StatefulWidget {
 class CounterScreenState extends State<CounterScreen> {
   int counter = 0;
 
-  void _incrementCounter() {
-    setState(() {
-      counter++;
-    });
-  }
+  // void _incrementCounter() {
+  //   setState(() {
+  //     counter++;
+  //   });
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -204,19 +204,15 @@ class CounterScreenState extends State<CounterScreen> {
         title: const Text('Curtis Demo'),
       ),
       body: Center(
-        child: Text(
-          '$counter',
-          style: const TextStyle(
-            fontSize: 50,
-            fontWeight: FontWeight.bold,
-            color: Colors.blue,
-          ),
+        child: Image.asset(
+          'assets/images/Curtislogo.png',
+          width: 200,
         ),
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _incrementCounter,
-        child: const Icon(Icons.add),
-      ),
+      // floatingActionButton: FloatingActionButton(
+      //   onPressed: _incrementCounter,
+      //   child: const Icon(Icons.add),
+      // ),
     );
   }
 }
