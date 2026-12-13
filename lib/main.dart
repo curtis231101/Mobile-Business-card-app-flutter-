@@ -203,12 +203,17 @@ class CounterScreenState extends State<CounterScreen> {
       appBar: AppBar(
         title: const Text('Curtis Demo'),
       ),
-      body: Center(
-        child: Image.asset(
-          'assets/images/Curtislogo.png',
+      body: Container(
           width: 200,
-        ),
-      ),
+          height: 200,
+          // padding: const EdgeInsets.all(20),
+          margin: const EdgeInsets.symmetric(horizontal: 50, vertical: 50),
+          decoration: const BoxDecoration(
+            color: Colors.red,
+            borderRadius: BorderRadius.all(Radius.circular(20)),
+          ),
+          child: Image.asset('assets/images/curtislogo.png'),
+        )
       // floatingActionButton: FloatingActionButton(
       //   onPressed: _incrementCounter,
       //   child: const Icon(Icons.add),
